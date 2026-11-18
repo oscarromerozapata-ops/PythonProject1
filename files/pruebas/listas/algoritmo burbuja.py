@@ -14,7 +14,9 @@ for pasada in range(len(lista)-1):
             aux=lista[i]
             lista[i]=lista[i+1]
             lista[i+1]=aux
+        print(lista[i], "   ", lista[i + 1])
         print(lista)
+
     if ordenado:
         break
 
