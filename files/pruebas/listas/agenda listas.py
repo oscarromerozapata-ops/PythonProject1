@@ -58,7 +58,7 @@ while not salir:
                 #         break
                 # print (agenda)
                         agenda.insert(i,nuevo_contacto)
-                    break
+                        break
                 if len(agenda)==longitud_inicial:
                     agenda.append(nuevo_contacto)
             if opc==3:
