@@ -9,6 +9,8 @@ menu00="Welcome to the User Management Program".center(50,"*")+"\n\n1)Create Use
 menu04="1)Find by DNI\n2)Find by Name\n3)Go Back"
 menu05="1)List Users by DNI\n2)List Users by Name\n3)List Users by Address\n4)List Users by Total Purchase\n5)Go Back"
 menu02="1)Edit Direction\n2)Add Tfn\n3)Remove Tfn\n4)Go back"
+menu01="1)Enter Dni\n2)Enter Name\n3)Enter Adress\n4)Enter Tfn\n5)Print User\n6)Save User\n7)Go Back"
+flg_01=False
 flg_00=True
 flg_05=False
 flg_04=False
@@ -26,9 +28,62 @@ while not salir:
         else:
             opc=int(opc)
             if opc==1:
-                print("Create")
-                for dni in usuarios:
-                    print(usuarios.keys())
+                tfn_list = []
+                dni = ""
+                nombre = ""
+                direccion = ""
+                tfn = ""
+                flg_01=True
+                while flg_01:
+                    print(menu01)
+                    opc = input("Opcion")
+                    if not opc.isdigit():
+                        print("Opcion invalida")
+                        input("Enter to continue")
+                    elif not int(opc) in range(1, 8):
+                        print("Opcion invalida")
+                        input("Enter to continue")
+                    else:
+                        opc = int(opc)
+                        if opc == 1:
+                            dni_ok = False
+                            while not dni_ok:
+                                dni = input("Dni sin la letra")
+                                if len(dni) != 8:
+                                    print("Escribe bien el dni")
+                                    input("Enter to continue")
+                                elif not dni.isdigit():
+                                    print("Escribe bien el dni sin la letra")
+                                    input("Enter to continue")
+                                else:
+                                    letra_dni = int(dni) % 23
+                                    dni = dni + letrasDni[letra_dni]
+                                    print(dni)
+                                    dni_ok = True
+                        elif opc == 2:
+                            nombre = ""
+                            while nombre == "":
+                                nombre = input("nombre")
+                        elif opc == 3:
+                            direccion = ""
+                            while direccion == "":
+                                direccion = input("direccion")
+                        elif opc == 4:
+                            tfn = ""
+                            while tfn == "":
+                                tfn = input("tfn")
+                            tfn_list.append(tfn)
+                        elif opc == 5:
+                            datos = ""
+                            datos = "Dni:{}\nNombre: {}\nDireccion: {}\nTelefono: {}".format(dni, nombre, direccion,tfn_list)
+                            print(datos)
+                            input("")
+                        elif opc == 6:
+                            nuevo_contacto = {dni: {"nombre": nombre, "direccion": direccion, "tfn": tfn_list, "compras": []}}
+                            usuarios.update(nuevo_contacto)
+                            nuevo_contacto=""
+                        elif opc == 7:
+                            flg_01 = False
             elif opc==2:
                 datos = ""
                 lista_dni=list(usuarios.keys())
