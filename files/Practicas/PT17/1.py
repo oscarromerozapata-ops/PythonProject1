@@ -1,11 +1,19 @@
-l = [ ('Hola', 'don Pepito'), ('Hola', 'don Jose'), ('Bon', 'dia') ]
+l = [ ('Hola', 'don Pepito'), ('Hola', 'don Jose'), ('Bon', 'dia'),('Hola', 'don asd') ]
 
 print(l)
-for i in range(l):
-    primer = input("Primer element de la tupla " + str(i + 1) + ": ")
-    segon = input("Segon element de la tupla " + str(i + 1) + ": ")
-    l.append((primer, segon))
+ldic={}
+for i in range(len(l)):
+    for j in range(0,len(l[i]),2):
+        print(l[i][j])
+        if l[i][0] in ldic:
+            if ldic[ldic[l[i][0]]] is
+            ldic[l[i][0]]=[ldic[l[i][0]],l[i][1]]
+            print("a")
+        else:
+            ldic[l[i][0]] = l[i][1]
+            print("b")
+        print(ldic)
 
-print(tuples_a_diccionari(l))
+print(ldic)
 
 #{ 'Hola': ['don Pepito', 'don Jose'], 'Bon': ['dia'] }

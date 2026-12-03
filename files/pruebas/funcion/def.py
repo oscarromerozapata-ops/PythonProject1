@@ -1,4 +1,4 @@
-def funcion():
+"""def funcion():
     print("Hola")
 
 def funcion2():
@@ -32,24 +32,30 @@ def funcionmatriz(matriz):
     print(datos)
 
 funcionmatriz(matriz)
-
+"""
 menu00=("Create user","Modify User","Show User","Find User","ListUsers","Exit")
 def menu(tupla):
+    try:
+        if not type(tupla)==tuple:
+            raise TypeError("Es necesario llamar a la funcion con una tupla")
+    except TypeError as e:
+        print(e)
+        input("Enter to continue")
     datos=""
     for i in range(len(tupla)):
         datos=datos+str(i+1)+")"+tupla[i]+"\n"
     while True:
-        print(datos)
-        opc=input("Opción:\n")
-
-        if not opc.isdigit():
+        try:
+            print(datos)
+            opc=int(input("Opción:\n"))
+            if not int(opc)in range(1,len(tupla)+1):
+                raise ZeroDivisionError("Opcion fuera de rango")
+        except ValueError as e:
+            print(e)
             print("opcion no numerica")
             input("Enter to continue")
-        elif not int(opc)in range(1,len(tupla)+1):
-            print("opcion no valida")
+        except ZeroDivisionError as e:
+            print(e)
             input("Enter to continue")
-        else:
-            opc=int(opc)
-            return opc
-retorno=menu(menu00)
+retorno=menu(1)
 print(retorno)
