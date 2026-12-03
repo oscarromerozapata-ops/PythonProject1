@@ -2,6 +2,7 @@ l = [ ('Hola', 'don Pepito'), ('Hola', 'don Jose'), ('Bon', 'dia'),('Hola', 'don
 
 print(l)
 ldic={}
+
 for i in range(len(l)):
     for j in range(0,len(l[i]),2):
         print(l[i][j])
