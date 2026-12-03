@@ -2,19 +2,15 @@ l = [ ('Hola', 'don Pepito'), ('Hola', 'don Jose'), ('Bon', 'dia'),('Hola', 'don
 
 print(l)
 ldic={}
-
-for i in range(len(l)):
-    for j in range(0,len(l[i]),2):
-        print(l[i][j])
-        if l[i][0] in ldic:
-            if ldic[ldic[l[i][0]]] is
-            ldic[l[i][0]]=[ldic[l[i][0]],l[i][1]]
+for tupla in l:
+    if tupla[0] in ldic:
+        if type(ldic[tupla[0]]) is list:
+            ldic[tupla[0]].append(tupla[1])
             print("a")
         else:
-            ldic[l[i][0]] = l[i][1]
-            print("b")
-        print(ldic)
-
-print(ldic)
+            ldic[tupla[0]]=[ldic[tupla[0]],tupla[1]]
+    else:
+        ldic[tupla[0]]=tupla[1]
+    print(ldic)
 
 #{ 'Hola': ['don Pepito', 'don Jose'], 'Bon': ['dia'] }
